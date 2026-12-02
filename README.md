@@ -1,3 +1,5 @@
+
+
 # TryBeforeUBuy
 
 A local virtual styling studio for previewing a DeepFashion garment on a photo. The browser UI is a visual exploration tool, not a sizing or fit guarantee.
@@ -11,8 +13,39 @@ A local virtual styling studio for previewing a DeepFashion garment on a photo. 
 - An optional sample photo at `downloads/sample-person.jpg`
 
 If no sample photo is provided, the app uses an eligible person image from the local DeepFashion training set. Upload your own photo at any time.
+# UPDATED SETUP! (11/24/2026)
 
-## Install
+Setup (Windows PowerShell), run once
+```bash
+git clone https://github.com/webstcal000/trybeforeubuy-CS4337-proj.git
+cd trybeforeubuy-CS4337-proj
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+npm --prefix frontend install
+```
+
+Put these files directly inside the project's downloads\ folder, not in a subfolder:
+
+list_landmarks.txt
+list_bbox.txt
+list_category_img.txt
+list_category_cloth.txt
+list_eval_partition.txt (this one comes from the Eval folder)
+img.zip (no need to extract it)
+Running it, every time
+
+This takes two PowerShell windows, both started in the project folder.
+
+Window 1, the backend:
+```bash
+.venv\Scripts\Activate.ps1; uvicorn api.app:app --reload
+```
+Window 2, the frontend:
+```bash
+npm --prefix frontend run dev
+```
+## Install 
 
 From the repository root:
 
@@ -118,6 +151,8 @@ flowchart LR
     API --> Segment[BodySegmenter]
     API --> Cutout[Garment cutout]
     Segment --> Warp[GarmentWarper]
+
+
     Cutout --> Warp
     Dataset -->|allowlisted garments| Cutout
     Warp -->|PNG response| Browser
